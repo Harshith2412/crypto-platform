@@ -84,20 +84,8 @@ This platform is perfect for:
 - TLS/HTTPS communication
 
 
-## 📈 Future Enhancements
 
-Potential features to add:
-- [ ] User authentication
-- [ ] Peer-to-peer encrypted messaging
-- [ ] File encryption/decryption
-- [ ] Real PQC with liboqs-python
-- [ ] WebSocket-based real-time key exchange
-- [ ] Encrypted file storage
-- [ ] Multi-language support
-- [ ] Algorithm benchmarking
-- [ ] Educational tutorials
-
-## ⚖️ License
+## License
 
 This project is for **educational purposes**. Use at your own risk.
 
