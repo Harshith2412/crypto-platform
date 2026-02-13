@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}MAC - Crypto Platform{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>MAC Operations</h1>
+    <p>Generate and verify Message Authentication Codes</p>
+</div>
+
+<div class="crypto-container">
+    <div class="algorithm-selector">
+        <h3>Select MAC Algorithm</h3>
+        <div class="form-group">
+            <label>Algorithm:</label>
+            <select id="mac-algorithm" class="form-control">
+                <option value="hmac-sha256">HMAC-SHA256 (Hash-based MAC)</option>
+                <option value="cmac">CMAC (Cipher-based MAC with AES)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Message:</label>
+        <textarea id="mac-message" class="form-control" rows="5" placeholder="Enter message to authenticate..."></textarea>
+    </div>
+
+    <button onclick="generateMAC()" class="btn btn-primary">Generate MAC</button>
+    
+    <div id="mac-result" style="display:none; margin-top:20px;"></div>
+</div>
+
+<div class="info-section" style="margin-top: 2rem; background: white; padding: 2rem; border-radius: 12px;">
+    <h3>About MAC (Message Authentication Code)</h3>
+    <p><strong>MAC</strong> is a cryptographic code used to verify both the integrity and authenticity of a message.</p>
+    
+    <h4>Purpose:</h4>
+    <ul>
+        <li><strong>Authentication:</strong> Verify the sender's identity</li>
+        <li><strong>Integrity:</strong> Detect any changes to the message</li>
+        <li><strong>Non-repudiation:</strong> Sender cannot deny sending the message</li>
+    </ul>
+
+    <h4>How It Works:</h4>
+    <ol>
+        <li>Sender and receiver share a secret key</li>
+        <li>Sender computes MAC = MAC_function(message, key)</li>
+        <li>Sender sends both message and MAC</li>
+        <li>Receiver computes MAC independently and compares</li>
+        <li>If MACs match, message is authentic and unmodified</li>
+    </ol>
+
+    <h4>Algorithms:</h4>
+    <ul>
+        <li><strong>HMAC-SHA256:</strong> Hash-based MAC using SHA-256</li>
+        <li><strong>CMAC:</strong> Cipher-based MAC using AES-256 in CBC mode</li>
+    </ul>
+
+    <div class="alert alert-warning" style="margin-top: 1rem;">
+        <strong>Important:</strong> Keep the MAC key secret! Anyone with the key can create valid MACs.
+    </div>
+</div>
+
+<div class="loading" id="loading" style="display:none;">
+    <div class="spinner"></div>
+    <p>Generating MAC...</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/mac.js') }}"></script>{% endblock %}

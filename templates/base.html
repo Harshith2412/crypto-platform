@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Crypto Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>Crypto Platform</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}" class="nav-link">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link">Encryption ▾</a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('encrypt_page') }}">Encrypt</a>
+                        <a href="{{ url_for('decrypt_page') }}">Decrypt</a>
+                    </div>
+                </li>
+                <li><a href="{{ url_for('key_exchange_page') }}" class="nav-link">Key Exchange</a></li>
+                <li><a href="{{ url_for('hash_page') }}" class="nav-link">Hashing</a></li>
+                <li><a href="{{ url_for('sign_page') }}" class="nav-link">Signatures</a></li>
+                <li><a href="{{ url_for('mac_page') }}" class="nav-link">MAC</a></li>
+                <li><a href="{{ url_for('password_page') }}" class="nav-link">Passwords</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Harshith Madhavaram</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

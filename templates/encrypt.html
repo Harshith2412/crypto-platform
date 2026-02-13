@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Encryption - Crypto Platform{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1> Encryption</h1>
+    <p>Choose your encryption algorithm and secure your data</p>
+</div>
+
+<div class="crypto-container">
+    <div class="algorithm-selector">
+        <h3>Select Encryption Type</h3>
+        <div class="radio-group">
+            <label class="radio-label">
+                <input type="radio" name="encType" value="symmetric" checked>
+                <span>Symmetric Encryption</span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="encType" value="asymmetric">
+                <span>Asymmetric Encryption</span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="encType" value="pqc">
+                <span>Post-Quantum (ML-KEM)</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Symmetric Encryption -->
+    <div id="symmetric-section" class="algorithm-section">
+        <h3>Symmetric Encryption</h3>
+        <div class="form-group">
+            <label for="sym-algorithm">Algorithm:</label>
+            <select id="sym-algorithm" class="form-control">
+                <option value="aes256">AES-256-GCM</option>
+                <option value="chacha20">ChaCha20-Poly1305</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="sym-plaintext">Plaintext:</label>
+            <textarea id="sym-plaintext" class="form-control" rows="4" placeholder="Enter text to encrypt..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="sym-key">Key (optional - leave empty to auto-generate):</label>
+            <input type="text" id="sym-key" class="form-control" placeholder="Base64 encoded key">
+        </div>
+        <button onclick="encryptSymmetric()" class="btn btn-primary">Encrypt</button>
+        
+        <div id="sym-result" class="result-section" style="display:none;">
+            <h4>Encryption Result:</h4>
+            <div class="result-item">
+                <label>Ciphertext:</label>
+                <textarea class="form-control" id="sym-ciphertext" rows="3" readonly></textarea>
+                <button onclick="copyToClipboard('sym-ciphertext')" class="btn btn-sm">Copy</button>
+            </div>
+            <div class="result-item">
+                <label>Key:</label>
+                <input type="text" class="form-control" id="sym-key-result" readonly>
+                <button onclick="copyToClipboard('sym-key-result')" class="btn btn-sm">Copy</button>
+            </div>
+            <div class="result-item">
+                <label>Nonce:</label>
+                <input type="text" class="form-control" id="sym-nonce" readonly>
+                <button onclick="copyToClipboard('sym-nonce')" class="btn btn-sm">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asymmetric Encryption -->
+    <div id="asymmetric-section" class="algorithm-section" style="display:none;">
+        <h3>Asymmetric Encryption</h3>
+        <div class="form-group">
+            <label for="asym-algorithm">Algorithm:</label>
+            <select id="asym-algorithm" class="form-control">
+                <option value="rsa4096">RSA-4096</option>
+            </select>
+        </div>
+        <button onclick="generateAsymmetricKeypair()" class="btn btn-secondary">Generate Keypair</button>
+        
+        <div id="asym-keypair" style="display:none; margin-top: 20px;">
+            <div class="result-item">
+                <label>Public Key:</label>
+                <textarea class="form-control" id="asym-public-key" rows="5" readonly></textarea>
+                <button onclick="copyToClipboard('asym-public-key')" class="btn btn-sm">Copy</button>
+            </div>
+            <div class="result-item">
+                <label>Private Key (Keep secure!):</label>
+                <textarea class="form-control" id="asym-private-key" rows="8" readonly></textarea>
+                <button onclick="copyToClipboard('asym-private-key')" class="btn btn-sm">Copy</button>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+            <label for="asym-plaintext">Plaintext:</label>
+            <textarea id="asym-plaintext" class="form-control" rows="4" placeholder="Enter text to encrypt..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="asym-public-key-input">Public Key:</label>
+            <textarea id="asym-public-key-input" class="form-control" rows="5" placeholder="Paste public key here..."></textarea>
+        </div>
+        <button onclick="encryptAsymmetric()" class="btn btn-primary">Encrypt</button>
+        
+        <div id="asym-result" class="result-section" style="display:none;">
+            <h4>Encryption Result:</h4>
+            <div class="result-item">
+                <label>Ciphertext:</label>
+                <textarea class="form-control" id="asym-ciphertext" rows="5" readonly></textarea>
+                <button onclick="copyToClipboard('asym-ciphertext')" class="btn btn-sm">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post-Quantum Encryption -->
+    <div id="pqc-section" class="algorithm-section" style="display:none;">
+        <h3>Post-Quantum Encryption (ML-KEM)</h3>
+        <div class="alert alert-info">
+            <strong>ℹ️ Note:</strong> This is a simulated implementation for demonstration. For production, use liboqs-python.
+        </div>
+        <div class="form-group">
+            <label for="pqc-variant">Variant:</label>
+            <select id="pqc-variant" class="form-control">
+                <option value="mlkem512">ML-KEM-512</option>
+                <option value="mlkem768" selected>ML-KEM-768</option>
+                <option value="mlkem1024">ML-KEM-1024</option>
+            </select>
+        </div>
+        <button onclick="generatePQCKeypair()" class="btn btn-secondary">🔑 Generate Keypair</button>
+        
+        <div id="pqc-keypair" style="display:none; margin-top: 20px;">
+            <div class="result-item">
+                <label>Public Key:</label>
+                <textarea class="form-control" id="pqc-public-key" rows="5" readonly></textarea>
+                <button onclick="copyToClipboard('pqc-public-key')" class="btn btn-sm">Copy</button>
+            </div>
+            <div class="result-item">
+                <label>Private Key:</label>
+                <textarea class="form-control" id="pqc-private-key" rows="8" readonly></textarea>
+                <button onclick="copyToClipboard('pqc-private-key')" class="btn btn-sm">Copy</button>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+            <label for="pqc-public-key-input">Public Key:</label>
+            <textarea id="pqc-public-key-input" class="form-control" rows="5" placeholder="Paste public key here..."></textarea>
+        </div>
+        <button onclick="encapsulatePQC()" class="btn btn-primary">Encapsulate</button>
+        
+        <div id="pqc-result" class="result-section" style="display:none;">
+            <h4>Encapsulation Result:</h4>
+            <div class="result-item">
+                <label>Ciphertext:</label>
+                <textarea class="form-control" id="pqc-ciphertext" rows="5" readonly></textarea>
+                <button onclick="copyToClipboard('pqc-ciphertext')" class="btn btn-sm">Copy</button>
+            </div>
+            <div class="result-item">
+                <label>Shared Secret:</label>
+                <input type="text" class="form-control" id="pqc-shared-secret" readonly>
+                <button onclick="copyToClipboard('pqc-shared-secret')" class="btn btn-sm">Copy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="loading" id="loading" style="display:none;">
+    <div class="spinner"></div>
+    <p>Processing...</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/encrypt.js') }}"></script>
+{% endblock %}

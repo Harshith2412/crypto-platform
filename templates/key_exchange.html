@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Key Exchange - Crypto Platform{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1> Key Exchange</h1>
+    <p>Establish shared secrets securely using Diffie-Hellman or ECDH</p>
+</div>
+
+<div class="crypto-container">
+    <div class="algorithm-selector">
+        <h3>Select Key Exchange Algorithm</h3>
+        <div class="form-group">
+            <label>Algorithm:</label>
+            <select id="kex-algorithm" class="form-control">
+                <option value="dh">Diffie-Hellman (DH-2048)</option>
+                <option value="ecdh" selected>ECDH (Elliptic Curve Diffie-Hellman)</option>
+            </select>
+        </div>
+    </div>
+
+    <button onclick="generateKexKeypair()" class="btn btn-primary"> Generate Keypair</button>
+    
+    <div id="kex-result" style="display:none; margin-top:20px;"></div>
+</div>
+
+<div class="info-section" style="margin-top: 2rem; background: white; padding: 2rem; border-radius: 12px;">
+    <h3>About Key Exchange</h3>
+    <p><strong>Key Exchange</strong> allows two parties to establish a shared secret over an insecure channel without actually transmitting the secret.</p>
+    
+    <h4>How It Works:</h4>
+    <ol>
+        <li>Alice generates a keypair (public + private)</li>
+        <li>Bob generates a keypair (public + private)</li>
+        <li>Alice and Bob exchange public keys</li>
+        <li>Both compute the same shared secret using their private key and the other's public key</li>
+        <li>Use the shared secret to encrypt communications</li>
+    </ol>
+
+    <h4>Algorithms:</h4>
+    <ul>
+        <li><strong>Diffie-Hellman (DH):</strong> Original key exchange algorithm, uses modular arithmetic</li>
+        <li><strong>ECDH:</strong> Elliptic Curve version, smaller keys, same security</li>
+    </ul>
+
+    <div class="alert alert-info" style="margin-top: 1rem;">
+        <strong> Tip:</strong> Generate a keypair, share your public key with your peer, and use their public key to compute the shared secret.
+    </div>
+</div>
+
+<div class="loading" id="loading" style="display:none;">
+    <div class="spinner"></div>
+    <p>Generating keypair...</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/keyexchange.js') }}"></script>{% endblock %}

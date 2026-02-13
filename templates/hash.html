@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Hashing - Crypto Platform{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Hashing</h1>
+    <p>Compute cryptographic hashes for data integrity verification</p>
+</div>
+
+<div class="crypto-container">
+    <div class="algorithm-selector">
+        <h3>Select Hash Algorithm</h3>
+        <div class="form-group">
+            <label>Algorithm:</label>
+            <select id="hash-algorithm" class="form-control">
+                <option value="sha256">SHA-256 (256-bit Secure Hash)</option>
+                <option value="sha512">SHA-512 (512-bit Secure Hash)</option>
+                <option value="blake3">BLAKE3 (Modern, Fast Hash) *Requires Rust</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Message to Hash:</label>
+        <textarea id="hash-message" class="form-control" rows="5" placeholder="Enter your message here..."></textarea>
+    </div>
+
+    <button onclick="computeHash()" class="btn btn-primary"> Compute Hash</button>
+
+    <div id="hash-result" style="display:none; margin-top:20px;"></div>
+</div>
+
+<div class="info-section" style="margin-top: 2rem; background: white; padding: 2rem; border-radius: 12px;">
+    <h3>About Hashing</h3>
+    <p><strong>Hashing</strong> is a one-way cryptographic function that converts data of any size into a fixed-size string of characters.</p>
+    
+    <h4>Use Cases:</h4>
+    <ul>
+        <li><strong>Data Integrity:</strong> Verify files haven't been tampered with</li>
+        <li><strong>Digital Signatures:</strong> Create fingerprints of documents</li>
+        <li><strong>Blockchain:</strong> Link blocks together securely</li>
+        <li><strong>Checksums:</strong> Verify download integrity</li>
+    </ul>
+
+    <h4>Algorithms:</h4>
+    <ul>
+        <li><strong>SHA-256:</strong> Part of SHA-2 family, widely used, 256-bit output</li>
+        <li><strong>SHA-512:</strong> Stronger version of SHA-2, 512-bit output</li>
+        <li><strong>BLAKE3:</strong> Modern, extremely fast, parallel-friendly, 256-bit output (requires Rust compiler)</li>
+    </ul>
+
+    <div class="alert alert-info" style="margin-top: 1rem;">
+        <strong>Note about BLAKE3:</strong> BLAKE3 requires the Rust compiler to install. If you see an error, use SHA-256 or SHA-512 instead, or install Rust from <a href="https://rustup.rs/" target="_blank">rustup.rs</a>
+    </div>
+</div>
+
+<div class="loading" id="loading" style="display:none;">
+    <div class="spinner"></div>
+    <p>Computing hash...</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/hash.js') }}"></script>{% endblock %}

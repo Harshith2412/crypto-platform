@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Crypto Platform{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Comprehensive Cryptographic Platform</h1>
+    <p class="subtitle">Modern cryptography at your fingertips - Symmetric, Asymmetric & Post-Quantum</p>
+</div>
+
+<div class="features-grid">
+    <div class="feature-card">
+        <div class="feature-icon"></div>
+        <h3>Symmetric Encryption</h3>
+        <p>AES-256-GCM and ChaCha20-Poly1305 for fast, authenticated encryption</p>
+        <a href="{{ url_for('encrypt_page') }}" class="btn btn-primary">Try Now</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon"></div>
+        <h3>Asymmetric Encryption</h3>
+        <p>RSA-4096 and ECC for secure public-key cryptography</p>
+        <a href="{{ url_for('encrypt_page') }}" class="btn btn-primary">Try Now</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon"></div>
+        <h3>Key Exchange</h3>
+        <p>Diffie-Hellman and ECDH for secure key establishment</p>
+        <a href="{{ url_for('key_exchange_page') }}" class="btn btn-primary">Try Now</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon"></div>
+        <h3>Hashing</h3>
+        <p>SHA-256 and BLAKE3 for data integrity verification</p>
+        <a href="{{ url_for('hash_page') }}" class="btn btn-primary">Try Now</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon"></div>
+        <h3>Digital Signatures</h3>
+        <p>RSA-PSS, ECDSA, and Ed25519 for authentication and non-repudiation</p>
+        <a href="{{ url_for('sign_page') }}" class="btn btn-primary">Try Now</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon"></div>
+        <h3>MAC Operations</h3>
+        <p>HMAC-SHA256 and CMAC for message authentication</p>
+        <a href="{{ url_for('mac_page') }}" class="btn btn-primary">Try Now</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon"></div>
+        <h3>Password Hashing</h3>
+        <p>bcrypt, Argon2, and PBKDF2 for secure password storage</p>
+        <a href="{{ url_for('password_page') }}" class="btn btn-primary">Try Now</a>
+    </div>
+
+    <div class="feature-card quantum">
+        <div class="feature-icon"></div>
+        <h3>Post-Quantum Crypto</h3>
+        <p>ML-KEM (Kyber), ML-DSA (Dilithium), and Falcon - Future-proof security</p>
+        <a href="{{ url_for('encrypt_page') }}" class="btn btn-quantum">Try Now</a>
+    </div>
+</div>
+
+<div class="info-section">
+    <h2> Secure Communication</h2>
+    <p>All operations are performed over TLS 1.2+ encrypted connections, ensuring your data remains confidential during transmission.</p>
+    
+    <div class="tech-stack">
+        <h3>Technology Stack</h3>
+        <ul>
+            <li><strong>Backend:</strong> Python Flask with cryptography libraries</li>
+            <li><strong>Symmetric:</strong> AES-256-GCM, ChaCha20-Poly1305</li>
+            <li><strong>Asymmetric:</strong> RSA-4096, ECC (SECP curves)</li>
+            <li><strong>Key Exchange:</strong> Diffie-Hellman, ECDH</li>
+            <li><strong>Signatures:</strong> RSA-PSS, ECDSA, Ed25519</li>
+            <li><strong>Post-Quantum:</strong> ML-KEM, ML-DSA, Falcon</li>
+            <li><strong>Transport:</strong> TLS 1.2+ with self-signed certificates</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Decryption - Crypto Platform{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Decryption</h1>
+    <p>Decrypt your encrypted data</p>
+</div>
+
+<div class="crypto-container">
+    <div class="algorithm-selector">
+        <h3>Select Decryption Type</h3>
+        <div class="radio-group">
+            <label class="radio-label">
+                <input type="radio" name="decType" value="symmetric" checked>
+                <span>Symmetric Decryption</span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="decType" value="asymmetric">
+                <span>Asymmetric Decryption</span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="decType" value="pqc">
+                <span>Post-Quantum (ML-KEM)</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Symmetric Decryption -->
+    <div id="symmetric-dec-section" class="algorithm-section">
+        <h3>Symmetric Decryption</h3>
+        <div class="form-group">
+            <label for="sym-dec-algorithm">Algorithm:</label>
+            <select id="sym-dec-algorithm" class="form-control">
+                <option value="aes256">AES-256-GCM</option>
+                <option value="chacha20">ChaCha20-Poly1305</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="sym-dec-ciphertext">Ciphertext:</label>
+            <textarea id="sym-dec-ciphertext" class="form-control" rows="4" placeholder="Enter ciphertext..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="sym-dec-key">Key:</label>
+            <input type="text" id="sym-dec-key" class="form-control" placeholder="Base64 encoded key">
+        </div>
+        <div class="form-group">
+            <label for="sym-dec-nonce">Nonce:</label>
+            <input type="text" id="sym-dec-nonce" class="form-control" placeholder="Base64 encoded nonce">
+        </div>
+        <button onclick="decryptSymmetric()" class="btn btn-primary">Decrypt</button>
+        
+        <div id="sym-dec-result" class="result-section" style="display:none;">
+            <h4>Decryption Result:</h4>
+            <div class="result-item">
+                <label>Plaintext:</label>
+                <textarea class="form-control" id="sym-dec-plaintext" rows="5" readonly></textarea>
+                <button onclick="copyToClipboard('sym-dec-plaintext')" class="btn btn-sm">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asymmetric Decryption -->
+    <div id="asymmetric-dec-section" class="algorithm-section" style="display:none;">
+        <h3>Asymmetric Decryption</h3>
+        <div class="form-group">
+            <label for="asym-dec-ciphertext">Ciphertext:</label>
+            <textarea id="asym-dec-ciphertext" class="form-control" rows="4" placeholder="Enter ciphertext..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="asym-dec-private-key">Private Key:</label>
+            <textarea id="asym-dec-private-key" class="form-control" rows="8" placeholder="Paste private key here..."></textarea>
+        </div>
+        <button onclick="decryptAsymmetric()" class="btn btn-primary">Decrypt</button>
+        
+        <div id="asym-dec-result" class="result-section" style="display:none;">
+            <h4>Decryption Result:</h4>
+            <div class="result-item">
+                <label>Plaintext:</label>
+                <textarea class="form-control" id="asym-dec-plaintext" rows="5" readonly></textarea>
+                <button onclick="copyToClipboard('asym-dec-plaintext')" class="btn btn-sm">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PQC Decapsulation -->
+    <div id="pqc-dec-section" class="algorithm-section" style="display:none;">
+        <h3>Post-Quantum Decapsulation</h3>
+        <div class="form-group">
+            <label for="pqc-dec-ciphertext">Ciphertext:</label>
+            <textarea id="pqc-dec-ciphertext" class="form-control" rows="4" placeholder="Enter ciphertext..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="pqc-dec-private-key">Private Key:</label>
+            <textarea id="pqc-dec-private-key" class="form-control" rows="8" placeholder="Paste private key here..."></textarea>
+        </div>
+        <button onclick="decapsulatePQC()" class="btn btn-primary">Decapsulate</button>
+        
+        <div id="pqc-dec-result" class="result-section" style="display:none;">
+            <h4>Decapsulation Result:</h4>
+            <div class="result-item">
+                <label>Shared Secret:</label>
+                <input type="text" class="form-control" id="pqc-dec-shared-secret" readonly>
+                <button onclick="copyToClipboard('pqc-dec-shared-secret')" class="btn btn-sm">Copy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="loading" id="loading" style="display:none;">
+    <div class="spinner"></div>
+    <p>Processing...</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/decrypt.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Digital Signatures - Crypto Platform{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Digital Signatures</h1>
+    <p>Sign and verify messages for authentication and non-repudiation</p>
+</div>
+
+<div class="crypto-container">
+    <div class="algorithm-selector">
+        <h3>Select Signature Algorithm</h3>
+        <div class="form-group">
+            <label>Algorithm:</label>
+            <select id="sig-algorithm" class="form-control">
+                <option value="rsa-pss">RSA-PSS (RSA with PSS padding)</option>
+                <option value="ecdsa">ECDSA (Elliptic Curve Digital Signature)</option>
+                <option value="ed25519">Ed25519 (Edwards-curve signatures)</option>
+                <option value="mldsa">ML-DSA / Dilithium (Post-Quantum)</option>
+                <option value="falcon">Falcon (Post-Quantum)</option>
+            </select>
+        </div>
+    </div>
+
+    <button onclick="generateSigKeypair()" class="btn btn-primary">Generate Keypair</button>
+    
+    <div id="sig-result" style="display:none; margin-top:20px;"></div>
+</div>
+
+<div class="info-section" style="margin-top: 2rem; background: white; padding: 2rem; border-radius: 12px;">
+    <h3>About Digital Signatures</h3>
+    <p><strong>Digital Signatures</strong> provide authentication, integrity, and non-repudiation for digital messages.</p>
+    
+    <h4>How It Works:</h4>
+    <ol>
+        <li><strong>Key Generation:</strong> Create public/private key pair</li>
+        <li><strong>Signing:</strong> Use private key to sign message → produces signature</li>
+        <li><strong>Verification:</strong> Anyone with public key can verify signature</li>
+        <li><strong>Authentication:</strong> Proves the message came from the private key holder</li>
+    </ol>
+
+    <h4>Use Cases:</h4>
+    <ul>
+        <li><strong>Document Signing:</strong> Digital contracts, PDF signatures</li>
+        <li><strong>Code Signing:</strong> Verify software authenticity</li>
+        <li><strong>Email Security:</strong> S/MIME, PGP signatures</li>
+        <li><strong>Blockchain:</strong> Transaction authentication</li>
+    </ul>
+
+    <h4>Algorithms:</h4>
+    <ul>
+        <li><strong>RSA-PSS:</strong> Industry standard, 4096-bit keys, PSS padding</li>
+        <li><strong>ECDSA:</strong> Elliptic curve, smaller keys, equal security</li>
+        <li><strong>Ed25519:</strong> Modern, fast, secure curve, 256-bit keys</li>
+        <li><strong>ML-DSA (Dilithium):</strong> Post-quantum, lattice-based</li>
+        <li><strong>Falcon:</strong> Post-quantum, fast verification</li>
+    </ul>
+
+    <div class="alert alert-warning" style="margin-top: 1rem;">
+        <strong>Keep Private Keys Secure!</strong> Anyone with your private key can forge signatures in your name.
+    </div>
+
+    <div class="alert alert-info" style="margin-top: 1rem;">
+        <strong>Post-Quantum Ready:</strong> ML-DSA and Falcon are quantum-resistant signature algorithms standardized by NIST.
+    </div>
+</div>
+
+<div class="loading" id="loading" style="display:none;">
+    <div class="spinner"></div>
+    <p>Processing...</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/sign.js') }}"></script>{% endblock %}
